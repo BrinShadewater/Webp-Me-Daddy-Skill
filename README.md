@@ -6,6 +6,8 @@ A recipe-driven WebP pipeline for website images. You tell it what the image is 
 
 Regrettable name. Genuinely useful tool.
 
+See the [responsive WebP worked example on Shadewater Labs](https://shadewaterlabs.com/projects/webp-example), with four image sizes and copyable HTML.
+
 ## 🎯 The Idea
 
 Most image tooling makes you specify dimensions, quality, and crop by hand for every asset, which means every site ends up with images that were each optimized slightly differently by a slightly different mood.
