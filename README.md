@@ -35,11 +35,13 @@ python -m pip install Pillow
 python scripts/webp_me_daddy.py --help
 ```
 
-The `animate` command additionally needs its companion tool, cloned as a sibling:
+The `animate` command uses Transparent Gif Loop. From inside `Webp-Me-Daddy-Skill`, clone it beside this checkout.
 
 ```shell
-git clone https://github.com/BrinShadewater/Transparent-Gif-Loop-Skill
+git clone https://github.com/BrinShadewater/Transparent-Gif-Loop-Skill ../Transparent-Gif-Loop-Skill
 ```
+
+Already have a copy elsewhere? Set `TRANSPARENT_GIF_LOOP_DIR` to the companion folder containing `scripts/process_gif.py`.
 
 ## ⚙️ Requirements
 
