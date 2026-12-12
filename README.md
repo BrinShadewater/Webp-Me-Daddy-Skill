@@ -16,6 +16,18 @@ A phone shouldn't have to download the whole ocean. Give the `hero-banner` recip
 
 The demo drew a **7,603-byte PNG**. On a fresh load at 390 CSS pixels wide and 1× pixel density, Chrome picked `sunset-640w.webp` from the generated `srcset`. That's **2,214 bytes** for the banner. These are file sizes from one run with Pillow 13.0.0. The encoder, artwork and screen all matter.
 
+<details>
+<summary>Compare the files in your demo folder</summary>
+
+| File | Width | Bytes |
+|---|---:|---:|
+| `sunset-640w.webp` | 640 | 2,214 |
+| `sunset-960w.webp` | 960 | 3,324 |
+| `sunset-1280w.webp` | 1,280 | 4,652 |
+| `sunset.webp` | 1,600 | 6,004 |
+
+</details>
+
 ## 📦 Install
 
 **Try the ZIP.** Download the versioned ZIP from [the latest release](https://github.com/BrinShadewater/Webp-Me-Daddy-Skill/releases/latest) under **Assets**. Extract it and open a terminal in the folder containing `SKILL.md` and `scripts`. No agent or Git required.
