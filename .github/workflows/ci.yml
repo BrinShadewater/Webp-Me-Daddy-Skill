@@ -21,6 +21,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: BrinShadewater/Transparent-Gif-Loop-Skill
+          ref: 4214a27f44b3a507b3813dc22a8e9d75fa30b059 # v0.1.0
           path: companion/transparent-gif-loop
       - name: Setup Python
         uses: actions/setup-python@v5

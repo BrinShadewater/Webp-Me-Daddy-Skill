@@ -8,13 +8,13 @@ A recipe-driven WebP pipeline for website images. You tell it what the image is 
 
 Regrettable name. Genuinely useful tool.
 
-See the [responsive WebP worked example on Shadewater Labs](https://shadewaterlabs.com/projects/webp-example), with four image sizes and copyable HTML.
+## 🌅 One sunset, four sizes
 
-## 🎯 The Idea
+A phone shouldn't have to download the whole ocean. Give the `hero-banner` recipe one 1,600 × 900 PNG and it makes four files for the browser to choose from.
 
-Most image tooling makes you specify dimensions, quality, and crop by hand for every asset, which means every site ends up with images that were each optimized slightly differently by a slightly different mood.
+![Sunset banner outputs. 640 × 360 is 2,214 bytes. 960 × 540 is 3,324 bytes. 1,280 × 720 is 4,652 bytes. 1,600 × 900 is 6,004 bytes.](docs/sunset-sizes.png)
 
-This pipeline replaces that with **recipes**. A `hero-banner` and a `review-hero` and a `profile-avatar` have different correct answers for size, crop bias, and compression, and those answers should live in the tool rather than in your head. Pick the recipe that matches the slot and the output is consistent across the whole site.
+The demo drew a **7,603-byte PNG**. On a fresh load at 390 CSS pixels wide and 1× pixel density, Chrome picked `sunset-640w.webp` from the generated `srcset`. That's **2,214 bytes** for the banner. These are file sizes from one run with Pillow 13.0.0. The encoder, artwork and screen all matter.
 
 ## 📦 Install
 
@@ -22,10 +22,12 @@ This pipeline replaces that with **recipes**. A `hero-banner` and a `review-hero
 
 ```shell
 python -m pip install Pillow
-python examples/run_demo.py
+python examples/run_demo.py --output demo
 ```
 
-The offline demo draws a sunset, makes four WebP sizes and checks the responsive HTML, alt text and manifest. It cleans up afterwards. Run `python examples/run_demo.py --output demo` to keep the files in a new `demo` folder.
+Use a fresh output folder. The demo checks all four sizes, the manifest and the alt text. Open `demo/sunset.json` and look for `snippets.targets.html.markup`. Its `sizes="100vw"` assumes the banner fills the viewport. Change that value if the image lives in a narrower column.
+
+Run `python examples/run_demo.py` without `--output` for a disposable test. For copyable HTML, see the [responsive WebP example on Shadewater Labs](https://shadewaterlabs.com/projects/webp-example).
 
 **As an agent skill** (Claude Code, Codex) — clone it into your skills directory so the
 agent picks up `SKILL.md`:
@@ -53,6 +55,12 @@ git clone https://github.com/BrinShadewater/Transparent-Gif-Loop-Skill ../Transp
 ```
 
 Already have a copy elsewhere? Set `TRANSPARENT_GIF_LOOP_DIR` to the companion folder containing `scripts/process_gif.py`.
+
+## 🎯 The Idea
+
+Most image tooling makes you specify dimensions, quality, and crop by hand for every asset, which means every site ends up with images that were each optimized slightly differently by a slightly different mood.
+
+This pipeline replaces that with **recipes**. A `hero-banner` and a `review-hero` and a `profile-avatar` have different correct answers for size, crop bias, and compression, and those answers should live in the tool rather than in your head. Pick the recipe that matches the slot and the output is consistent across the whole site.
 
 ## ⚙️ Requirements
 
