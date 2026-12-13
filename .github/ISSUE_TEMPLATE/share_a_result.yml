@@ -1,0 +1,41 @@
+name: Share a result
+description: Tell us what you made with Webp Me Daddy and what happened.
+title: "WebP result — "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public GitHub issue. A few lines are plenty. Leave out client names, private URLs, local paths, metadata and original images. For a problem you can reproduce, use the [bug report](https://github.com/BrinShadewater/Webp-Me-Daddy-Skill/issues/new?template=bug_report.md) instead.
+  - type: dropdown
+    id: source
+    attributes:
+      label: What did you try?
+      options:
+        - My own project
+        - The bundled sunset demo
+        - Another test
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: A release tag, short commit ID or “unsure” is fine.
+      placeholder: v2.3.0
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you make and what changed?
+      description: Which recipe did you use? Tell us what worked or got in the way. If you measured a change, include the dimensions and file sizes before and after.
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Optional credit
+      description: I’ll only feature your result in the README if you check this box.
+      options:
+        - label: Brin may quote my result in this project’s README and link to this issue for credit.
+          required: false
