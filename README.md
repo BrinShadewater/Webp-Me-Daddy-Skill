@@ -10,6 +10,8 @@ Regrettable name. Genuinely useful tool.
 
 ## 🌅 One sunset, four sizes
 
+> The [v2.3.0](https://github.com/BrinShadewater/Webp-Me-Daddy-Skill/releases/tag/v2.3.0) ZIP includes the sunset demo. It makes all four files. Keep this page open for the size comparison, added after that release.
+
 A phone shouldn't have to download the whole ocean. Give the `hero-banner` recipe one 1,600 × 900 PNG and it makes four files for the browser to choose from.
 
 ![Sunset banner outputs. 640 × 360 is 2,214 bytes. 960 × 540 is 3,324 bytes. 1,280 × 720 is 4,652 bytes. 1,600 × 900 is 6,004 bytes.](docs/sunset-sizes.png)
@@ -39,7 +41,7 @@ python examples/run_demo.py --output demo
 
 Use a fresh output folder. The demo checks all four sizes, the manifest and the alt text. Open `demo/sunset.json` and look for `snippets.targets.html.markup`. Its `sizes="100vw"` assumes the banner fills the viewport. Change that value if the image lives in a narrower column.
 
-Run `python examples/run_demo.py` without `--output` for a disposable test. For copyable HTML, see the [responsive WebP example on Shadewater Labs](https://shadewaterlabs.com/projects/webp-example).
+Run `python examples/run_demo.py` without `--output` for a disposable test. For copyable HTML, see the [responsive WebP example on Shadewater Labs](https://shadewaterlabs.com/projects/webp-example). [Share your result](#share-a-result).
 
 **As an agent skill** (Claude Code, Codex) — clone it into your skills directory so the
 agent picks up `SKILL.md`:
@@ -145,6 +147,12 @@ agents/                      Agent-facing config
 ## ♿ Accessibility
 
 Alt text is part of the output contract, not a nice-to-have. `--usage-alt` sets it explicitly; the pipeline will not pretend a missing alt string is fine, and `lint --strict` will say so.
+
+## Share a result
+
+Did the browser pick the file you expected? [Tell me what happened](https://github.com/BrinShadewater/Webp-Me-Daddy-Skill/issues/new?template=share_a_result.yml) on your own site or in the sunset demo. A version, a recipe and one observation are enough. Dimensions and file sizes help if you have them.
+
+The form opens a public GitHub issue and requires sign-in. Keep private links and original images on your machine. I’ll only feature a result here if you opt in.
 
 ## 🔗 Related
 
