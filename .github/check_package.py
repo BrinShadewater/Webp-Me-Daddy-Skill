@@ -16,6 +16,7 @@ scripts/webp_me_daddy.py
 scripts/webp_me_daddy_core.py
 scripts/test_prepare_image.py
 examples/run_demo.py
+docs/sunset-sizes.png
 """.split()
 SKILLS = {
     "webp-me-daddy": "SKILL.md",

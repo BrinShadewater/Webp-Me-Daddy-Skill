@@ -37,6 +37,14 @@ jobs:
         run: |
           git -c core.autocrlf=false archive --format=zip --prefix=Webp-Me-Daddy-Skill/ --output=package.zip HEAD
           python -m zipfile -e package.zip unpacked
+      - name: Match the packaged guide to the archived commit
+        shell: python
+        run: |
+          from pathlib import Path
+          from subprocess import check_output
+          guide = Path("unpacked/Webp-Me-Daddy-Skill/README.md")
+          if guide.read_bytes() != check_output(["git", "show", "HEAD:README.md"]):
+              raise SystemExit("The ZIP README differs from the committed guide")
       - name: Check the extracted ZIP
         env:
           TRANSPARENT_GIF_LOOP_DIR: ${{ github.workspace }}/companion
